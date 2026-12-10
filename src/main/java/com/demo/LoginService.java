@@ -44,7 +44,7 @@ public class LoginService {
             return null;
         }
 
-        // AC-1：凭证完全匹配 → 颁发模拟 Token；AC-2：密码错误 → null
+        // 修复 #BUG-89：严格校验密码，错误密码不得颁发 Token；AC-1 凭证匹配 → Token，AC-2 密码错误 → null
         if (storedPass.equals(password)) {
             return "TOKEN-" + System.currentTimeMillis();
         }

@@ -44,8 +44,8 @@ public class LoginService {
             return null;
         }
 
-        // 【缺陷道具】误去掉密码校验：只要用户存在即颁发 Token（AC-2 失效）
-        if (storedPass != null) {
+        // 修复 #BUG-89：严格校验密码，错误密码不得颁发 Token；AC-1 凭证匹配 → Token，AC-2 密码错误 → null
+        if (storedPass.equals(password)) {
             return "TOKEN-" + System.currentTimeMillis();
         }
         return null;

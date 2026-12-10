@@ -44,8 +44,8 @@ public class LoginService {
             return null;
         }
 
-        // AC-1：凭证完全匹配 → 颁发模拟 Token；AC-2：密码错误 → null
-        if (storedPass.equals(password)) {
+        // 【缺陷道具】误去掉密码校验：只要用户存在即颁发 Token（AC-2 失效）
+        if (storedPass != null) {
             return "TOKEN-" + System.currentTimeMillis();
         }
         return null;

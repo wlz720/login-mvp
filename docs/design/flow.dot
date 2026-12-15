@@ -1,0 +1,14 @@
+digraph Flow {
+    rankdir=LR;
+    fontname="Noto Sans CJK SC";
+    node [shape=box, fontname="Noto Sans CJK SC", fontsize=10, style="filled,rounded"];
+    edge [fontname="Noto Sans CJK SC", fontsize=9];
+
+    req [label="① 需求分析（PingCode）\lUser Story / AC-1~4\lTC-001~004 关联需求 / Task", fillcolor="#EAF2FB"];
+    dev [label="② 开发（Git + Java）\lfeature/login-auth-ID 分支\l规范 Commit 含 #ID / MR 合 main", fillcolor="#E8F3E8"];
+    test [label="③ 测试（JUnit 5）\l覆盖 4 个 AC 全绿\l结果录入 PingCode 测试计划", fillcolor="#FFF2CC"];
+    bug [label="④ 缺陷闭环\lfix 分支复现 / 提 Bug / 关联需求\l修复 → squash 合并 main → 关闭缺陷", fillcolor="#FCE5CD"];
+    rel [label="⑤ 交付\lmain 主线零污染\l工程 + 仓库 + 测试截图", fillcolor="#D9EAD3"];
+
+    req -> dev -> test -> bug -> rel;
+}

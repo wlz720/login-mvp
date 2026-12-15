@@ -1,0 +1,24 @@
+digraph UseCase {
+    rankdir=LR;
+    fontname="Noto Sans CJK SC";
+    node [fontname="Noto Sans CJK SC", fontsize=11];
+    edge [fontname="Noto Sans CJK SC", fontsize=10];
+
+    actor [shape=plaintext, label="系统用户\n（参与者）", fontsize=12];
+
+    subgraph cluster_sys {
+        label="用户登录验证系统";
+        fontsize=12;
+        style="rounded";
+        color="#3A6EA5";
+        penwidth=1.2;
+
+        uc1 [shape=ellipse, label="用户登录验证\n（UC-01）", style="filled", fillcolor="#EAF2FB", color="#3A6EA5", width=2.0];
+        uc2 [shape=ellipse, label="非空校验\n（AC-3）", style="filled", fillcolor="#FFF2CC", color="#BF9000", width=1.8];
+        uc3 [shape=ellipse, label="凭证匹配\n（AC-1 / AC-2 / AC-4）", style="filled", fillcolor="#FFF2CC", color="#BF9000", width=2.2];
+    }
+
+    actor -> uc1 [label="输入用户名、密码", arrowhead=vee];
+    uc1 -> uc2 [style=dashed, arrowhead=vee, label="«include»"];
+    uc1 -> uc3 [style=dashed, arrowhead=vee, label="«include»"];
+}

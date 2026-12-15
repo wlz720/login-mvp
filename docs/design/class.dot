@@ -1,0 +1,7 @@
+digraph ClassDiagram {
+    rankdir=TB;
+    fontname="Noto Sans CJK SC";
+    node [shape=record, fontname="Noto Sans CJK SC", fontsize=11, style="filled", fillcolor="#EAF2FB", color="#3A6EA5"];
+
+    LoginService [label="{LoginService|- CREDENTIALS : Map&lt;String, String&gt;  (static)|+ login(username : String, password : String) : String}"];
+}

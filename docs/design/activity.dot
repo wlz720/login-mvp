@@ -1,0 +1,29 @@
+digraph Activity {
+    rankdir=TB;
+    fontname="Noto Sans CJK SC";
+    node [fontname="Noto Sans CJK SC", fontsize=11];
+    edge [fontname="Noto Sans CJK SC", fontsize=10];
+
+    start [shape=oval, label="开始", fillcolor="#D9EAD3", style=filled];
+    input [shape=box, label="输入用户名 username、密码 password", fillcolor="#EAF2FB", style=filled];
+    empty [shape=diamond, label="用户名/密码\n为 null 或 \"\" ?"];
+    notExist [shape=diamond, label="用户名存在于\n凭证表 ?"];
+    match [shape=diamond, label="密码\n匹配 ?"];
+    null3 [shape=oval, label="返回 null（AC-3）", fillcolor="#FCE5CD", style=filled];
+    null4 [shape=oval, label="返回 null（AC-4）", fillcolor="#FCE5CD", style=filled];
+    null2 [shape=oval, label="返回 null（AC-2）", fillcolor="#FCE5CD", style=filled];
+    token [shape=oval, label="返回 TOKEN- 前缀 Token（AC-1）", fillcolor="#D9EAD3", style=filled];
+    end [shape=oval, label="结束", fillcolor="#D9EAD3", style=filled];
+
+    start -> input -> empty;
+    empty -> null3 [label="是"];
+    empty -> notExist [label="否"];
+    notExist -> null4 [label="否"];
+    notExist -> match [label="是"];
+    match -> null2 [label="否"];
+    match -> token [label="是"];
+    null3 -> end;
+    null4 -> end;
+    null2 -> end;
+    token -> end;
+}
